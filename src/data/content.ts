@@ -301,6 +301,13 @@ export const careerProgression = [
   "Platform & technology leadership",
 ];
 
+export const linkedCredentials = [
+  {
+    title: "Claude certification",
+    url: "https://www.credly.com/badges/65e0acf7-ab30-40ea-81c4-8148be6da8de",
+  },
+];
+
 export const credentials = [
   "B.E., Electronics & Communications — Government Engineering College, Bhopal, India",
   "MIT xPro — Applied Generative AI for Digital Transformation",
