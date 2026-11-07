@@ -1,0 +1,17 @@
+---
+import { services } from "../data/advisory";
+import { withBase } from "../utils/paths";
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
+---
+<div class="service-grid">
+  {services.map((service) => (
+    <article class="service-card" id={detailed ? service.id : undefined}>
+      <span class="capability-number">{service.number}</span>
+      <h3>{service.title}</h3>
+      <p>{service.situation}</p>
+      <p class="service-outcome">{service.outcome}</p>
+      {detailed ? <><h4>What you receive</h4><ul>{service.deliverables.map((item) => <li>{item}</li>)}</ul><p class="service-format">{service.format}</p><a class="text-link" href={withBase(`/work/${service.caseSlug}`)}>{service.caseLabel} <span aria-hidden="true">↗</span></a></> : <a class="text-link" href={withBase(`/services#${service.id}`)}>Explore this service <span aria-hidden="true">↗</span></a>}
+    </article>
+  ))}
+</div>

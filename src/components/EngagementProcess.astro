@@ -1,0 +1,6 @@
+---
+import { engagementSteps } from "../data/advisory";
+---
+<ol class="engagement-steps">
+  {engagementSteps.map((step) => <li><span class="capability-number">{step.number}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}
+</ol>
