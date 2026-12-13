@@ -1,12 +1,15 @@
 KAVISH AGARWAL
-Technology Leader | Enterprise Architect | Principal Engineer | Engineering Multiplier
+Technology Strategy | Enterprise Architecture | Engineering Leadership
 Austin, Texas
 
 PROFILE
 I lead the design and transformation of complex technology platforms—from legacy modernization and distributed systems to real-time decisioning, cloud, and AI. My career has been shaped in payments and risk, but my core strength is broader: translating ambiguous business problems into scalable platforms, reusable architecture, and teams that can execute independently.
 
 EXPERIENCE
-Visa — Chief Software Engineer / Senior Technical Leadership | 2015–Present | Austin, Texas
+Cognizant — Principal Consulting, CMT | Current
+Consulting Practice
+
+Visa — Chief Software Engineer / Senior Technical Leadership | 2015–2026 | Austin, Texas
 Enterprise platform architecture across payments, fraud, risk, authentication, real-time decisioning, and cloud modernization. Technical leadership of multi-year modernization programs and reusable decisioning foundations. Global team leadership across North America, India, and Europe, including interim senior-director responsibilities. Architecture governance, inner sourcing, design reviews, operational excellence, and AI-enabled engineering practices. Named inventor on U.S. Patent 11,880,845 related to real-time payment decisioning.
 
 PayPal — Member Technical Staff | 2011–2015
@@ -25,7 +28,7 @@ TOGAF Certified
 AWS Certified Cloud Practitioner
 Pega PRPC Certified System Architect
 
-PUBLIC WORK
+INDEPENDENT PROTOTYPES
 github.com/kavish-agarwal-tech/decisioning-platform
 github.com/kavish-agarwal-tech/payment-platform-poc
 github.com/kavish-agarwal-tech/purchase-request-copilot

@@ -2,15 +2,38 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import CareerJourney from "../components/CareerJourney.astro";
-import Advisory from "../components/Advisory.astro";
-import { career, credentials, linkedCredentials } from "../data/content";
+import { currentRole, career, credentials, linkedCredentials } from "../data/content";
 import { withBase } from "../utils/paths";
 ---
-<BaseLayout title="About Kavish Agarwal" description="Meet Kavish Agarwal, technology advisor and fractional chief architect with 25+ years in enterprise platforms, modernization, payments, and applied AI.">
-  <section class="page-intro section-pad section-dark about-intro"><div class="container narrow"><p class="eyebrow">About</p><h1>An experienced technical partner for complex decisions.</h1><p class="lede">25+ years of engineering, architecture, consulting, and technology leadership.</p></div></section>
-  <section class="section-pad"><div class="container about-grid"><div class="prose"><p>I provide technology advisory and fractional architecture leadership for teams navigating platform complexity, modernization, and enterprise AI. My approach combines independent assessment, explicit tradeoffs, and practical support for the people responsible for delivery.</p><p>I am a technology leader and enterprise architect with 25+ years of experience building and modernizing mission-critical platforms across financial services, healthcare, retail, utilities, and travel. My deepest recent experience is in payments, decisioning, fraud, and risk, while my broader work spans distributed systems, platform architecture, modernization, cloud, workflow, business rules, and applied AI.</p><p>My career has progressed from hands-on engineering and decisioning-rule expertise into enterprise platform architecture, global engineering leadership, and organizational transformation—while staying close enough to the technology to prototype, debug, benchmark, and implement when the problem requires it.</p><p>I am drawn to unfamiliar systems because making them understandable is often the beginning of making them better. I try to translate ambiguity into a clear set of choices, then create the context and ownership for others to carry the work forward.</p></div><aside class="about-aside"><p class="eyebrow">Working style</p><ul><li>Curious enough to learn the system deeply.</li><li>Pragmatic enough to preserve what works.</li><li>Direct enough to make tradeoffs visible.</li><li>Hands-on enough to test the idea.</li><li>Generous enough to teach it forward.</li></ul></aside></div></section>
-  <section class="section-pad section-tint"><div class="container"><SectionHeading eyebrow="Career snapshot" title="A career built around increasingly larger systems." /><div class="timeline">{career.map((entry, index) => <article><div class="timeline-marker">0{index + 1}</div><div><div class="timeline-heading"><h3>{entry.company}</h3><span>{entry.period}</span></div><p class="timeline-title">{entry.title}</p><p>{entry.details}</p></div></article>)}</div><a class="text-link" href={withBase("/resume")}>See the full public chronology <span aria-hidden="true">↗</span></a></div></section>
-  <section class="section-pad"><div class="container credentials-grid"><div><SectionHeading eyebrow="Credentials" title="A compact record of continued learning." /></div><ul class="credential-list">{linkedCredentials.map((credential) => <li><a href={credential.url} target="_blank" rel="noopener noreferrer">{credential.title} <span aria-hidden="true">↗</span></a></li>)}{credentials.map((credential) => <li>{credential}</li>)}</ul></div></section>
+<BaseLayout title="About Kavish Agarwal" description="Kavish Agarwal, Principal Consulting, CMT at Cognizant. My background in enterprise architecture, payments, risk and engineering leadership.">
+  <section class="page-intro section-pad section-dark about-intro">
+    <div class="container narrow">
+      <p class="eyebrow">About me</p>
+      <h1>Kavish Agarwal</h1>
+      <p class="lede">{currentRole.title} · {currentRole.company} · Austin, Texas</p>
+    </div>
+  </section>
+  <section class="section-pad">
+    <div class="container about-grid">
+      <div class="prose">
+        <p>I work in Cognizant’s Consulting Practice. In my 25+ years in technology, I’ve moved from writing business rules to designing platforms that many teams use. I still like to test an idea in code before I recommend it.</p>
+        <p>At Visa and PayPal, I worked on payments, fraud and risk. A recurring challenge was deciding which capabilities belonged on a unified platform and which decisions product teams needed to keep. That question has shaped how I think about technology investment and ownership.</p>
+        <p>My longer-term interest is technology governance. I’m learning how executives and boards evaluate the cost of modernization, judge whether a platform is delivering value and decide where AI needs human oversight.</p>
+        <p>I use this site to share personal reflections on earlier work and independent experiments with synthetic data.</p>
+        <a class="text-link" href={withBase("/insights")}>Read my notes →</a>
+      </div>
+      <aside class="about-aside">
+        <p class="eyebrow">How I work</p>
+        <ul>
+          <li>Watch how people use the existing system.</li>
+          <li>Find a second use case before generalizing.</li>
+          <li>Test the assumption most likely to change the decision.</li>
+          <li>Leave the reasoning where the next engineer can find it.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <section class="section-pad section-tint"><div class="container"><SectionHeading eyebrow="Career snapshot" title="Professional experience" /><div class="timeline">{career.map((entry, index) => <article><div class="timeline-marker">0{index + 1}</div><div><div class="timeline-heading"><h3>{entry.company}</h3><span>{entry.period}</span></div><p class="timeline-title">{entry.title}</p><p>{entry.details}</p></div></article>)}</div><a class="text-link" href={withBase("/resume")}>See the full public chronology <span aria-hidden="true">↗</span></a></div></section>
+  <section class="section-pad"><div class="container credentials-grid"><div><SectionHeading eyebrow="Credentials" title="Education and continued learning" /></div><ul class="credential-list">{linkedCredentials.map((credential) => <li><a href={credential.url} target="_blank" rel="noopener noreferrer">{credential.title} <span aria-hidden="true">↗</span></a></li>)}{credentials.map((credential) => <li>{credential}</li>)}</ul></div></section>
   <section class="section-pad"><div class="container"><CareerJourney /></div></section>
-  <Advisory />
 </BaseLayout>

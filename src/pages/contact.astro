@@ -1,13 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { contact } from "../data/content";
-import { bookingUrl } from "../data/advisory";
-const validBookingUrl = /^https:\/\//.test(bookingUrl) ? bookingUrl : "";
-const emailSubject = encodeURIComponent("Technology advisory enquiry");
-const emailBody = encodeURIComponent("Company / website:\n\nTechnology challenge:\n\nDecision or outcome we need help with:\n\nDesired timing:\n\nA few suitable times to talk (with timezone):\n");
 ---
-<BaseLayout title="Discuss Your Technology Challenge" description="Contact Kavish Agarwal about technology advisory, architecture assessments, modernization, enterprise AI, or fractional architecture leadership.">
-  <section class="page-intro section-pad section-dark business-intro"><div class="container narrow"><p class="eyebrow">Let’s talk</p><h1>Start with the challenge.</h1><p class="lede">A first conversation is a chance to understand your situation, the outcome you need, and whether my experience is a useful fit.</p></div></section>
-  <section class="section-pad"><div class="container contact-grid"><div><p class="eyebrow">Make the introduction</p><h2>Tell me where you need clarity.</h2><p>Include a little context so we can have a useful conversation:</p><ul class="contact-prompts"><li>Your company and current technology challenge.</li><li>The decision or outcome you need help with.</li><li>Your desired timing.</li></ul><p>I work with founders, CTOs, and engineering leaders on focused advisory engagements and ongoing fractional architecture leadership.</p></div><div><div class="contact-panel"><p class="eyebrow">Advisory & fractional leadership</p><h3>{validBookingUrl ? "Choose a time to talk." : "Let’s arrange an introductory conversation."}</h3>{validBookingUrl ? <><p>Book a time that works for you, or send an email with the context first.</p><a class="button button-dark" href={validBookingUrl} target="_blank" rel="noopener noreferrer">Schedule an introductory call <span aria-hidden="true">↗</span></a></> : <p>Email a brief description of your challenge and a few suitable times, including your timezone.</p>}<a class:list={["button", validBookingUrl ? "button-outline" : "button-dark"]} href={`mailto:${contact.email}?subject=${emailSubject}&body=${emailBody}`}>Email about your project <span aria-hidden="true">↗</span></a><p class="contact-note">Opens your email app with prompts you can edit before sending.</p></div><div class="contact-links"><a href={`mailto:${contact.email}`}><span>Email</span><strong>{contact.email}</strong><span aria-hidden="true">↗</span></a><a href={contact.linkedin} target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Connect with Kavish</strong><span aria-hidden="true">↗</span></a></div></div></div></section>
-  <section class="section-pad section-tint"><div class="container advisory-grid"><div><p class="eyebrow">What happens next</p><h2>Agree on the problem before the proposal.</h2></div><div class="prose"><p>We discuss your objectives, constraints, and the decisions ahead. If there is a fit, we define the scope, deliverables, working cadence, and commercial terms together.</p><p>Based in Austin, Texas. Remote collaboration can be arranged around the needs of the engagement.</p></div></div></section>
+<BaseLayout title="Connect with Kavish Agarwal" description="Connect with Kavish Agarwal on LinkedIn, explore independent GitHub projects or send a note about an article.">
+  <section class="page-intro section-pad section-dark">
+    <div class="container narrow">
+      <p class="eyebrow">Connect · Austin, Texas</p>
+      <h1>Exchange ideas</h1>
+      <p class="lede">I enjoy hearing how engineers, founders and technology leaders make decisions about platforms, modernization and AI.</p>
+    </div>
+  </section>
+  <section class="section-pad">
+    <div class="container contact-grid">
+      <div>
+        <h2>What would you do differently?</h2>
+        <p>If an article reminded you of a design decision, I’d love to hear what you learned. Please keep examples general and leave out confidential details.</p>
+      </div>
+      <div class="contact-links">
+        <a href={contact.linkedin}><span>LinkedIn</span><strong>Connect with me</strong><span aria-hidden="true">↗</span></a>
+        <a href={contact.github}><span>GitHub</span><strong>Explore my experiments</strong><span aria-hidden="true">↗</span></a>
+        <a href={`mailto:${contact.email}`}><span>Email</span><strong>{contact.email}</strong><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

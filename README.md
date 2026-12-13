@@ -1,6 +1,6 @@
 # Kavish Agarwal Portfolio
 
-An Astro website for Kavish Agarwal's technology advisory and fractional architecture practice, supported by prior employment experience and independent engineering prototypes.
+An Astro website for Kavish Agarwal's personal writing, architecture experience and independent engineering experiments.
 
 ## Run locally
 
@@ -49,18 +49,9 @@ Long-form Markdown/MDX can be introduced later under `src/content/` without chan
 
 Professional case studies are intentionally described at a high level. They focus on role, architecture thinking, leadership approach, and lessons while omitting confidential implementation details, customer information, and non-public operating metrics. Public Engineering Lab repositories are independent personal POCs built with synthetic data.
 
-## Advisory content and booking
+## Writing and profile updates
 
-- Services, engagement steps, case-study relevance, and the optional booking link live in `src/data/advisory.ts`.
-- Set `bookingUrl` to your real public HTTPS Cal.com, Calendly, or other scheduling link after connecting your calendar and configuring availability. The contact page then displays a scheduling button; until then, it offers a working email introduction.
-- The primary pages are Services, Experience (the existing /work routes), Insights, About, and Contact. Existing resume, leadership, principles, and lab URLs remain available.
-- Employment case studies are labeled as prior employment experience. Independent labs remain labeled as experimental prototypes.
-- No enquiry data is collected on the site: the email action opens the visitor's email app with editable prompts.
-
-## Custom domain and alternative static hosting
-
-Purchase a domain separately before configuring DNS. No domain or booking account is provisioned by this source change.
-
-For Cloudflare Pages, connect this GitHub repository, use `npm run build` as the build command and `dist` as the output directory. Set `PUBLIC_SITE_URL` to the public production URL (including https://) and leave `PUBLIC_BASE_PATH` empty. Set the Node version to 22. Add the purchased domain in the hosting dashboard and follow its DNS and HTTPS setup. Review current host usage terms for your business.
-
-The existing GitHub Pages workflow still deploys to the current github.io address. If moving hosting, update or disable that workflow deliberately after verifying the new deployment, and update the production site URL for canonical and sitemap output.
+- Add essays under `src/pages/insights/` and link them from `src/pages/insights.astro`. Use `withBase` for internal links.
+- Keep the current role and expertise examples in `src/data/content.ts`. Refresh both résumé downloads when the career history changes.
+- The legacy `/services/` URL redirects to `/expertise/`. The diagram on the homepage is a conceptual example.
+- Personal writing and independent experiments are separate from employer and client work.

@@ -37,30 +37,61 @@ export type CareerChapter = {
   emphasis?: "light" | "strong";
 };
 
-export const capabilities = [
+export const currentRole = {
+  company: "Cognizant",
+  period: "Current",
+  title: "Principal Consulting, CMT",
+  details: "Part of Cognizant’s Consulting Practice.",
+};
+
+export const expertise = [
   {
-    number: "01",
-    title: "Payments, Decisioning & Risk",
-    description: "Designing and evolving real-time payment, fraud, risk, authentication, and decisioning platforms.",
-    topics: "Real-time payments · fraud/risk · authentication · rules · ML integration · orchestration",
+    id: "architecture-assessment",
+    topic: "Unified platforms & reusable capabilities",
+    question: "What can the next product reuse?",
+    approach: "I compare two workflows before deciding what to share. In fraud and risk, common services can coordinate checks and combine results while each product team controls its own rules and models.",
+    path: "/work/decisioning-platform",
+    link: "Building a common decision platform",
   },
   {
-    number: "02",
-    title: "Enterprise & Platform Architecture",
-    description: "Designing scalable, reusable platforms and distributed systems that support multiple products and teams.",
-    topics: "Distributed systems · APIs · events · reusable capabilities · architecture governance",
+    id: "payments",
+    topic: "Real-time payments & risk",
+    question: "How much time can each check take?",
+    approach: "I trace a payment across the entire system. A fast scoring model can still leave the customer waiting if the surrounding services spend too long collecting data or retrying requests.",
+    path: "/work/real-time-payments",
+    link: "Real-time payment decisions",
   },
   {
-    number: "03",
-    title: "Modernization & Cloud Transformation",
-    description: "Moving mission-critical systems forward without destabilizing the business.",
-    topics: "Legacy evolution · coexistence · migration · cloud · resilience · performance engineering",
+    id: "modernization-strategy",
+    topic: "Modernization & cloud architecture",
+    question: "What should survive a migration?",
+    approach: "I look for business rules that customers rely on, especially when those rules exist only in code. Preserving that behavior can give teams room to move users in stages and learn from each release.",
+    path: "/work/platform-modernization",
+    link: "Modernizing a global risk platform",
   },
   {
-    number: "04",
-    title: "Engineering Leadership & AI",
-    description: "Scaling architecture through people, patterns, governance, and responsible AI-enabled engineering.",
-    topics: "Mentoring · design reviews · engineering multiplier · inner sourcing · Agentic AI",
+    id: "technology-strategy",
+    topic: "Technology strategy",
+    question: "What would make us change course?",
+    approach: "At PayPal, a working demonstration exposed a gap between a proposed rules engine and the way the product team worked. I supported a change of direction. That experience still shapes how I evaluate technology.",
+    path: "/work/technology-strategy",
+    link: "Revisiting a technology choice",
+  },
+  {
+    id: "fractional-leadership",
+    topic: "Engineering leadership & governance",
+    question: "Who can make the next decision?",
+    approach: "I use open design reviews, mentoring and short decision records to give engineers the context to resolve similar questions independently.",
+    path: "/work/engineering-multiplier",
+    link: "Architecture reviews and ownership",
+  },
+  {
+    id: "enterprise-ai",
+    topic: "Applied AI · Independent experiments",
+    question: "Which actions need human approval?",
+    approach: "I use synthetic purchase requests to explore how an assistant can draft a proposal while a separate service checks permissions, policy and approval records.",
+    path: "/labs/governed-ai",
+    link: "A purchase request prototype",
   },
 ];
 
@@ -220,12 +251,14 @@ export const principles = [
 ];
 
 export const career = [
+  currentRole,
   { company: "Visa", period: "2015–2026", title: "Chief Software Engineer / Senior Technical Leadership", details: "Enterprise platform architecture across payments, fraud, risk, authentication, real-time decisioning, and cloud modernization. Technical leadership of multi-year modernization programs and reusable decisioning foundations. Global team leadership across North America, India, and Europe, including interim senior-director responsibilities. Architecture governance, inner sourcing, design reviews, operational excellence, and AI-enabled engineering practices." },
   { company: "PayPal", period: "2011–2015", title: "Member Technical Staff", details: "Rules and decisioning-platform modernization across fraud and risk use cases. Technology evaluation and strategic realignment from an initial rules-engine direction to a more appropriate platform path. Early integration of predictive risk scoring into rules-based decisioning in partnership with data science." },
   { company: "Earlier career", period: "Before 2011", title: "Cognizant · Wipro · GE Capital Services · Virtusa", details: "Principal Consultant and Technical Consultant roles established the rules-engine, enterprise application, and consulting foundations that later evolved into platform architecture and technical leadership." },
 ];
 
 export const resumeCareer = [
+  currentRole,
   { company: "Visa", period: "2015–2026", title: "Chief Software Engineer / Senior Technical Leadership", details: "Enterprise platform architecture across payments, fraud, risk, authentication, real-time decisioning, and cloud modernization. Led and influenced multi-year modernization programs, reusable decisioning foundations, real-time A2A risk capabilities, architecture governance, operational excellence, and AI-enabled engineering practices. Worked across globally distributed teams and served in interim senior engineering leadership capacity." },
   { company: "PayPal", period: "2011–2015", title: "Member of Technical Staff", details: "Rules and decisioning-platform modernization across fraud and risk. Evaluated and helped realign an initial technology direction when product needs indicated a different path, then helped evolve the IBM ODM-based platform. Partnered with data science on an early predictive risk-scoring implementation integrated into executable decision flows." },
   { company: "Cognizant Technology Solutions", period: "2008–2011", title: "Principal Consultant / Solution Architect", details: "Led architecture and solution delivery across utilities, insurance, mortgage servicing, healthcare, and data-services domains. Worked on enterprise modernization, rules and BPM platforms, data-ingestion architectures, client advisory, proof-of-concepts, and pre-sales." },
