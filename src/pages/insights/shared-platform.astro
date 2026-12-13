@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { withBase } from "../../utils/paths";
+---
+<BaseLayout title="What belongs on a shared platform?" description="A practical test for platform investment, using card payments and bank transfers to separate shared capabilities from product policy.">
+  <article class="container essay section-pad">
+    <p class="eyebrow"><a href={withBase("/insights")}>Insights</a> / Platform strategy</p>
+    <h1>What belongs on a shared platform?</h1>
+    <p class="byline">Kavish Agarwal · Enterprise architecture</p>
+    <p>Ask two payment teams what they need and both may say “a fraud check.” That sounds like a good reason to build a shared service. Before funding it, I’d ask what happens if the check takes too long.</p>
+    <p>Imagine a card product that can use a fallback score and a transfer product that has to hold a transaction for review. Both teams need the same score. They disagree about the consequences of a missing one. That difference tells me where to draw the line.</p>
+    <h2>Share the check. Keep the policy local.</h2>
+    <p>The platform can call the scoring service, enforce a time limit and record the result. If the request times out, the platform should say so explicitly. Each product can then decide what to do with that information.</p>
+    <p>Now imagine the transfer team wants to change its review threshold on Friday. If the card team has to test and deploy a new version too, the shared service has taken on a decision it probably shouldn’t own.</p>
+    <h2 id="investment">The investment test</h2>
+    <p>When a leadership team asks whether the platform is paying off, I look at the second product to adopt it. The first product often gets exactly what it needs because it helped shape the design. The second reveals the cost of reuse.</p>
+    <ol>
+      <li><strong>What work disappeared?</strong> Identify the integration, monitoring and support tasks the second team could skip.</li>
+      <li><strong>Where did the work move?</strong> Include time spent by the platform team on exceptions, approvals and coordinated releases.</li>
+      <li><strong>Can the product change independently?</strong> Trace a routine policy update from the first request to production. Count how many other teams have to act.</li>
+    </ol>
+    <p>I’d compare those answers with the cost of maintaining two implementations. If the teams still wait on each other for every change, I’d narrow the shared service before asking a third product to adopt it.</p>
+    <p>My favorite measure of reuse is what the next team can safely stop doing.</p>
+    <div class="hero-actions">
+      <a class="text-link" href={withBase("/work/decisioning-platform")}>Related case study →</a>
+      <a class="text-link" href={withBase("/labs/decisioning-platform")}>Independent prototype →</a>
+    </div>
+  </article>
+</BaseLayout>

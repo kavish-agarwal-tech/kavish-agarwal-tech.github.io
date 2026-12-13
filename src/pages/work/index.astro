@@ -2,11 +2,9 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import CaseStudyCard from "../../components/CaseStudyCard.astro";
-import Advisory from "../../components/Advisory.astro";
 import { work } from "../../data/content";
 ---
-<BaseLayout title="Relevant Architecture & Engineering Experience" description="Public-safe case studies on modernization, reusable decisioning platforms, real-time risk systems, governance, and technology strategy.">
-  <section class="page-intro section-pad"><div class="container narrow"><p class="eyebrow">Relevant experience</p><h1>Experience behind the recommendations.</h1><p class="lede">These examples come from my prior employment and show how I approach platform strategy, modernization, production readiness, and technical leadership. They focus on my role and architectural decisions while omitting confidential details and non-public operating metrics.</p></div></section>
+<BaseLayout title="Architecture & Engineering Experience" description="Case studies on modernization, reusable decisioning platforms, real-time risk systems, governance, and technology strategy.">
+  <section class="page-intro section-pad"><div class="container narrow"><p class="eyebrow">Selected experience</p><h1>Architecture in practice</h1><p class="lede">These examples come from my prior employment and show how I approach platform strategy, modernization, production readiness, and technical leadership. They focus on my role and architectural decisions while omitting confidential details and non-public operating metrics.</p></div></section>
   <section class="section-pad section-tint"><div class="container"><div class="work-grid work-grid-wide">{work.map((study) => <CaseStudyCard study={study} />)}</div></div></section>
-  <Advisory />
 </BaseLayout>

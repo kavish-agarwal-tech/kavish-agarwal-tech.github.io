@@ -2,22 +2,65 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import CaseStudyCard from "../components/CaseStudyCard.astro";
-import ServiceGrid from "../components/ServiceGrid.astro";
-import EngagementProcess from "../components/EngagementProcess.astro";
-import Advisory from "../components/Advisory.astro";
-import { work, linkedCredentials } from "../data/content";
+import { work, currentRole } from "../data/content";
 import { withBase } from "../utils/paths";
+
+const featured = work.filter(({ slug }) => ["decisioning-platform", "platform-modernization"].includes(slug));
 ---
-<BaseLayout title="Kavish Agarwal | Technology Advisor & Fractional Chief Architect" description="Technology advisory and fractional architecture leadership for platform strategy, modernization, enterprise AI, payments, and engineering execution.">
-  <section class="hero section-pad advisory-hero"><div class="container business-hero-grid">
-    <div class="hero-copy"><p class="eyebrow">Kavish Agarwal · Technology Advisor & Fractional Chief Architect</p><h1>Clear technology decisions.<br /><em>Practical paths forward.</em></h1><p class="hero-statement">I help founders, CTOs, and engineering leaders navigate platform complexity, modernize critical systems, and apply AI responsibly—with the technical depth to turn strategy into an executable plan.</p><div class="hero-actions"><a class="button button-dark" href={withBase("/contact")}>Discuss your technology challenge <span aria-hidden="true">↗</span></a><a class="button button-outline" href={withBase("/services")}>Explore advisory services</a></div></div>
-    <aside class="business-proof"><p class="eyebrow">Experience behind the advice</p><p class="proof-number">25+<span>years in technology</span></p><p>Architecture and engineering leadership experience at <strong>Visa</strong> and <strong>PayPal</strong>.</p><p>Enterprise platforms · Payments & risk · Modernization · Applied AI</p><a class="text-link" href={withBase("/about")}>Meet Kavish <span aria-hidden="true">↗</span></a></aside>
-  </div></section>
-  <section class="section-pad section-tint"><div class="container"><SectionHeading eyebrow="When to bring me in" title="The next move matters." intro="An experienced outside perspective can help when technology choices are affecting delivery, growth, or operational confidence." /><div class="situation-grid"><article><h3>Your platform needs to evolve.</h3><p>Legacy constraints, reliability concerns, or duplicated capabilities are slowing the team down.</p></article><article><h3>Your AI direction needs clarity.</h3><p>You need to choose useful workflows and understand what it will take to operate them responsibly.</p></article><article><h3>Your team needs a technical partner.</h3><p>You need recurring architecture guidance, stronger decision practices, and alignment with product priorities.</p></article></div></div></section>
-  <section class="section-pad"><div class="container"><SectionHeading eyebrow="Advisory services" title="Support shaped around your priorities." intro="Start with a focused assessment or bring me in as an ongoing architecture partner." /><ServiceGrid /></div></section>
-  <section class="section-pad section-tint"><div class="container"><div class="section-heading-row"><SectionHeading eyebrow="Relevant experience" title="Advice grounded in delivery." intro="Selected examples from prior employment: the problems, decisions, and leadership behind complex platforms." /><a class="text-link section-link" href={withBase("/work")}>Explore the experience <span aria-hidden="true">↗</span></a></div><div class="work-grid">{work.slice(0, 4).map((study) => <CaseStudyCard study={study} />)}</div></div></section>
-  <section class="section-pad"><div class="container"><SectionHeading eyebrow="How we work" title="From the right question to a practical plan." /><EngagementProcess /></div></section>
-  <section class="section-pad section-dark"><div class="container advisory-grid"><div><p class="eyebrow">Perspective & practice</p><h2>Technical depth, with a business purpose.</h2></div><div class="business-perspective"><p>I focus on the tradeoffs that matter: business continuity, delivery sequencing, operational ownership, platform reuse, and the controls AI workflows need.</p><p>Independent engineering labs demonstrate how I explore these ideas hands-on. They are experimental prototypes built with synthetic data.</p><div class="hero-actions"><a class="text-link text-link-light" href={withBase("/insights")}>Read my perspectives <span aria-hidden="true">↗</span></a><a class="text-link text-link-light" href={withBase("/labs")}>Explore engineering labs <span aria-hidden="true">↗</span></a></div></div></div></section>
-  <section class="section-pad"><div class="container credentials-grid"><div><p class="eyebrow">Continued learning</p><h2>Experience, reinforced by ongoing practice.</h2></div><div><ul class="credential-list">{linkedCredentials.map((credential) => <li><a href={credential.url} target="_blank" rel="noopener noreferrer">{credential.title} <span aria-hidden="true">↗</span></a></li>)}<li>MIT xPRO programs in generative AI and AI products</li><li>TOGAF Certified · AWS Certified Cloud Practitioner</li></ul><a class="text-link credential-more" href={withBase("/about")}>Full background & credentials <span aria-hidden="true">↗</span></a></div></div></section>
-  <Advisory />
+<BaseLayout title="Kavish Agarwal | Technology Strategy & Enterprise Architecture" description="Personal writing by Kavish Agarwal on unified platforms, reusable capabilities, modernization, payments and AI governance.">
+  <section class="portfolio-intro">
+    <div class="container intro-layout">
+      <div>
+        <p class="eyebrow">Technology strategy & enterprise architecture</p>
+        <h1>What belongs on a <em>shared platform?</em></h1>
+        <p class="hero-statement">I’m Kavish Agarwal. In more than 25 years in technology, including roles at Visa and PayPal, I’ve seen how much teams can gain by building a capability once. The harder question is what each product should still own.</p>
+        <p class="affiliation">{currentRole.title} · {currentRole.company}</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href={withBase("/insights/shared-platform")}>Read the essay <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href={withBase("/work")}>Explore case studies</a>
+        </div>
+      </div>
+      <figure class="platform-figure">
+        <img src={withBase("/platform.svg")} alt="Two products keep separate policies while sharing the same risk checks and decision history." width="490" height="420" />
+        <figcaption>Fig. 01 &nbsp; / &nbsp; Two products, one decision platform</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section-pad section-tint">
+    <div class="container">
+      <div class="section-heading-row">
+        <SectionHeading eyebrow="Learning in public" title="Questions I’m exploring" />
+        <a class="text-link section-link" href={withBase("/insights")}>All insights →</a>
+      </div>
+      <div class="questions">
+        <article>
+          <p class="eyebrow">Technology governance</p>
+          <h3>How can a board tell if a platform investment is paying off?</h3>
+          <p>I’m looking at what it costs a second product to adopt a shared service, including the work that falls on the platform team.</p>
+          <a class="text-link" href={withBase("/insights/shared-platform#investment")}>The investment test →</a>
+        </article>
+        <article>
+          <p class="eyebrow">Modernization</p>
+          <h3>When is it too late to roll back?</h3>
+          <p>A change to a screen is easy to reverse. A customer decision recorded under a new rule may be much harder to undo.</p>
+          <a class="text-link" href={withBase("/insights#modernization")}>Read the migration note →</a>
+        </article>
+        <article>
+          <p class="eyebrow">Applied AI</p>
+          <h3>Where should an AI assistant stop?</h3>
+          <p>In a personal purchase request experiment, I’m exploring the boundary between drafting a request and authorizing a purchase.</p>
+          <a class="text-link" href={withBase("/labs/governed-ai")}>Explore the AI lab →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-heading-row">
+        <SectionHeading eyebrow="Selected experience" title="Decisions from the field" intro="Two examples from my earlier work in payments and risk." />
+        <a class="text-link section-link" href={withBase("/expertise")}>Areas of expertise →</a>
+      </div>
+      <div class="work-grid">{featured.map((study) => <CaseStudyCard study={study} />)}</div>
+    </div>
+  </section>
 </BaseLayout>

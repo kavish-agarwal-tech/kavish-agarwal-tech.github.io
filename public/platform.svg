@@ -1,0 +1,38 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 420" width="490" height="420">
+  <title>Two product policies on a shared decision platform</title>
+  <defs>
+    <pattern id="grid" width="40" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 0 40 20 M0 20 40 0" stroke="#376970" opacity=".12" stroke-width=".8"/>
+    </pattern>
+    <g id="module" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4">
+      <path d="M-75 0 0-38 75 0V22L0 60-75 22Z" fill="currentColor"/>
+      <path d="M-75 0 0 38V60L-75 22Z" fill="#fff" fill-opacity=".28"/>
+      <path d="M-75 0 0-38 75 0 0 38Z" fill="#fff"/>
+      <path d="M-75 0 0-38 75 0 0 38Z" fill="currentColor" fill-opacity=".17"/>
+      <path d="M-30-6-3-19M-20-1 7-14M-10 4 17-9M0 9 17 1" stroke-width="3" stroke-linecap="round"/>
+      <path d="M52 21 64 15" stroke="#fff" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect x="2" y="13" width="486" height="389" fill="url(#grid)"/>
+  <path d="M12 23h14M19 16v14M464 23h14M471 16v14M12 391h14M19 384v14M464 391h14M471 384v14" stroke="#52777a"/>
+  <g stroke-linejoin="round" stroke="#173e49" stroke-width="1.5">
+    <path d="M45 260 245 160 445 260V282L245 382 45 282Z" fill="#193b45"/>
+    <path d="M45 260 245 360V382L45 282Z" fill="#357482"/>
+    <path d="M45 260 245 160 445 260 245 360Z" fill="#c9e5e0"/>
+    <path d="M45 232 245 132 445 232V246L245 346 45 246Z" fill="#28636c"/>
+    <path d="M45 232 245 332V346L45 246Z" fill="#65a09e"/>
+    <path d="M45 232 245 132 445 232 245 332Z" fill="#e1f1ee"/>
+    <path d="M145 232 245 282 345 232M145 232 245 182 345 232" fill="none" stroke="#357482"/>
+    <path d="M245 182V282M145 232H345" stroke="#357482" stroke-dasharray="4 4"/>
+    <g fill="#f7f8f6"><circle cx="145" cy="232" r="5"/><circle cx="345" cy="232" r="5"/><circle cx="245" cy="282" r="5"/><circle cx="245" cy="182" r="5"/></g>
+    <circle cx="245" cy="232" r="8" fill="#1f6269"/>
+    <path d="M145 138V226M345 138V226" stroke-dasharray="5 4"/>
+  </g>
+  <use xlink:href="#module" x="145" y="101" color="#266573"/>
+  <use xlink:href="#module" x="345" y="101" color="#a95332"/>
+  <g text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="#163a41">
+    <text x="145" y="44">Card policy</text>
+    <text x="345" y="44">Transfer policy</text>
+    <text x="245" y="408">Shared checks and decision history</text>
+  </g>
+</svg>
